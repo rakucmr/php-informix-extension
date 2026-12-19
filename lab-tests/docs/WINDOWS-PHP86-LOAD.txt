@@ -1,0 +1,9 @@
+PHP 8.6.0 (cli) (built: Nov 18 2026 01:00:44) (NTS Visual C++ 2026 x64)
+Copyright © The PHP Group and Contributors
+PHP=8.6.0
+pdo_informix=yes
+ifx=yes
+ifx_pdo=no
+ifx_funcs=39
+pdo_funcs=0
+drivers=informix

@@ -2,14 +2,17 @@
 
 Kit complet pentru laboratorul cu **pdo_informix + ifx direct** pe:
 
-- **RHEL 10.2** — PHP nativ **8.3.36**
+- **RHEL 10.2** — PHP nativ **8.3.36**, plus PHP **8.6.1** construit în `/opt/php86`
 - **Fedora 45** — PHP nativ **8.5.12**
+- **Windows** — PHP **8.5.11** și **8.6.0 NTS**
 
 Nu se folosește Remi. Comenzile de instalare sunt în `install/`, testele în
 `tests/`, pagina de browser în `web/`, iar configurația Windows pentru IDS în
 `windows/`.
 
-Rezultatele curente: **toate testele PASS pe ambele VM-uri**.
+Încărcarea modulelor pe PHP 8.6 este **PASS**. Testul complet al tabelei are
+nevoie de credențiale actualizate pentru baza de date; vezi
+[`docs/PHP-8.6.md`](docs/PHP-8.6.md).
 
 ---
 
@@ -37,7 +40,13 @@ ifx-lab-tests/
 │  ├─ vm_ssh.py
 │  └─ vm_scp.py
 └─ docs/
-   └─ SETUP-LOG.md
+   ├─ INFORMIX-CLIENT-SDK.md
+   ├─ PHP-8.6.md
+   ├─ SETUP-LOG.md
+   ├─ WINDOWS-TEST.md
+   ├─ WINDOWS-TEST-OUTPUT.txt
+   ├─ WINDOWS-PHP86-LOAD.txt
+   └─ LINUX-PHP86-LOAD.txt
 ```
 
 > `web/ifx-all-types-lib.php` trebuie să fie lângă `index.php` pe VM. Scriptul
@@ -46,6 +55,12 @@ ifx-lab-tests/
 ---
 
 ## 1. Informix Client SDK
+
+Ghidul detaliat — descărcare, dependențe Linux, extragere, user `informix`,
+răspuns de instalare, silent/console, Java 21 pe Fedora, Windows, verificare,
+dezinstalare și troubleshooting — este în:
+
+[`docs/INFORMIX-CLIENT-SDK.md`](docs/INFORMIX-CLIENT-SDK.md)
 
 Arhiva folosită este:
 
@@ -246,6 +261,25 @@ php -n `
 
 În acest mediu Windows, `ifx` direct a avut nevoie de DSN-ul explicit
 `IFX_TEST_IFX_DSN`; rezolvarea doar prin `sqlhosts` a dat `-908`.
+
+---
+
+## PHP 8.6
+
+PHP 8.6 a fost verificat pe Windows și Linux:
+
+- Windows **8.6.0 NTS**, DLL-uri `php_pdo_informix_86.dll` și `ifx_86.dll`:
+  **încărcare PASS**, 39 funcții `ifx`;
+- Linux **8.6.1** construit în `/opt/php86`, extensii compilate cu
+  `phpize`/`php-config`: **încărcare PASS**, 39 funcții `ifx`.
+
+Detalii și comenzi:
+
+[`docs/PHP-8.6.md`](docs/PHP-8.6.md)
+
+Testul complet al tabelei are nevoie de credențiale actualizate pentru baza de
+date; la ultima rulare serverul a răspuns cu `-951` pentru userul folosit
+anterior. Nu există credențiale salvate în teste.
 
 ---
 

@@ -1,0 +1,8 @@
+PHP 8.6.1 (cli) (built: Dec 19 2026 20:12:48) (NTS)
+PHP=8.6.1
+pdo_informix=yes
+ifx=yes
+ifx_pdo=no
+ifx_funcs=39
+pdo_funcs=0
+drivers=informix

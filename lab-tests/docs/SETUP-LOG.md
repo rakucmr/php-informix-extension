@@ -280,7 +280,7 @@ export IFX_TEST_PASSWORD=<password>
 php "$HOME/ifx-smoke.php"
 ```
 
-Test script: `E:\AI DEV\vm-ifx-test.php` (uploaded to `/home/<ssh-user>/ifx-smoke.php`).
+Test script: ``<kit>\tests\ifx-basic-smoke.php`` (uploaded to `/home/<ssh-user>/ifx-smoke.php`).
 It checks module load, exactly 39 `ifx` functions, a PDO connection and
 `SELECT COUNT(*) FROM systables`, plus the same query through direct `ifx`.
 
@@ -416,6 +416,7 @@ Windows `sqlhosts` entry returned `-908` in this setup.
 
 Result: **PASS** for all PDO and ifx checks, including the `CLOB`/`BLOB`
 verification through PDO.
+
 
 
 
