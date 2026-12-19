@@ -279,7 +279,9 @@ Detalii și comenzi:
 
 Testul complet al tabelei are nevoie de credențiale actualizate pentru baza de
 date; la ultima rulare serverul a răspuns cu `-951` pentru userul folosit
-anterior. Nu există credențiale salvate în teste.
+anterior. Am verificat și perechea `informix` / `informix`, atât prin PDO, cât
+și prin `ifx` direct: aceeași eroare. Nu este o problemă de PHP 8.6 și nu există
+credențiale salvate în teste.
 
 ---
 

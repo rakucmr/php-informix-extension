@@ -122,7 +122,15 @@ La ultima verificare, serverul IDS a răspuns cu:
 SQLCODE=-951 Incorrect password or user ... is not known on the database server
 ```
 
-Deci testul de tabelă trebuie reluat după ce `IFX_TEST_USER` și
+Am verificat și perechea folosită anterior (`informix` / `informix`):
+
+- prin PDO, cu `127.0.0.1`, `localhost`, numele Windows și aliasul `lo_ifxc`;
+- prin `ifx_connect` direct, cu DSN explicit.
+
+Toate au returnat același `-951`. Prin urmare nu este o problemă de PHP 8.6;
+userul sau parola bazei de date s-au schimbat, ori userul nu mai există.
+
+Testul de tabelă trebuie reluat după ce `IFX_TEST_USER` și
 `IFX_TEST_PASSWORD` sunt actualizate:
 
 ```bash
