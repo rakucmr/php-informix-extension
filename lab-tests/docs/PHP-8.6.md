@@ -113,30 +113,17 @@ Output salvat: [`LINUX-PHP86-LOAD.txt`](LINUX-PHP86-LOAD.txt).
 
 ## Test all-types
 
-Încărcarea modulelor PHP 8.6 a trecut pe Windows și Linux. Testul complet
-`ifx-all-types-run.php` are nevoie de credențiale valide pentru baza de date.
+Testul complet `ifx-all-types-run.php` a trecut pe PHP 8.6, cu **63 verificări
+și 0 eșecuri**, pe Windows și Linux:
 
-La ultima verificare, serverul IDS a răspuns cu:
+- Windows 8.6.0: [`WINDOWS-PHP86-ALL-TYPES.txt`](WINDOWS-PHP86-ALL-TYPES.txt);
+- Linux 8.6.1: [`LINUX-PHP86-ALL-TYPES.txt`](LINUX-PHP86-ALL-TYPES.txt).
+
+Rezultat:
 
 ```text
-SQLCODE=-951 Incorrect password or user ... is not known on the database server
+RESULT: PASS
 ```
 
-Am verificat și perechea folosită anterior (`informix` / `informix`):
-
-- prin PDO, cu `127.0.0.1`, `localhost`, numele Windows și aliasul `lo_ifxc`;
-- prin `ifx_connect` direct, cu DSN explicit.
-
-Toate au returnat același `-951`. Prin urmare nu este o problemă de PHP 8.6;
-userul sau parola bazei de date s-au schimbat, ori userul nu mai există.
-
-Testul de tabelă trebuie reluat după ce `IFX_TEST_USER` și
-`IFX_TEST_PASSWORD` sunt actualizate:
-
-```bash
-IFX_TEST_PASSWORD='<password>' \
-IFX_TEST_USER='<db-user>' \
-php ifx-all-types-run.php
-```
-
-Nu există credențiale salvate în teste sau în documentație.
+Tabela `php_ifx_all_types` rămâne în baza de date, cu rândurile `id=1` (PDO) și
+`id=2` (`ifx`). Nu există credențiale salvate în teste sau în documentație.

@@ -205,7 +205,7 @@ function ifx_run_all_types(PDO $pdo, $ifx, string $table = 'php_ifx_all_types'):
             ifx_add_check($checks, $label, $actual === $expected, $actual);
         }
         $pdoSerial = ifx_norm($pdoRow['serial_col'] ?? '');
-        ifx_add_check($checks, 'PDO serial is positive', ctype_digit($pdoSerial) && (int) $pdoSerial > 0, $pdoSerial);
+        ifx_add_check($checks, 'PDO serial is positive', preg_match('/^[0-9]+$/', $pdoSerial) === 1 && (int) $pdoSerial > 0, $pdoSerial);
         ifx_add_check($checks, 'PDO SET', str_contains($pdoRow['t_set_txt'] ?? '', 'SET{1'), $pdoRow['t_set_txt'] ?? '');
         ifx_add_check($checks, 'PDO MULTISET', str_contains($pdoRow['t_multiset_txt'] ?? '', 'MULTISET'), $pdoRow['t_multiset_txt'] ?? '');
         ifx_add_check($checks, 'PDO LIST', str_contains($pdoRow['t_list_txt'] ?? '', 'LIST{3'), $pdoRow['t_list_txt'] ?? '');
@@ -298,7 +298,7 @@ function ifx_run_all_types(PDO $pdo, $ifx, string $table = 'php_ifx_all_types'):
             ifx_add_check($checks, $label, $actual === $expected, $actual);
         }
         $ifxSerial = ifx_norm($ifxRow['serial_col'] ?? '');
-        ifx_add_check($checks, 'ifx serial is positive', ctype_digit($ifxSerial) && (int) $ifxSerial > 0, $ifxSerial);
+        ifx_add_check($checks, 'ifx serial is positive', preg_match('/^[0-9]+$/', $ifxSerial) === 1 && (int) $ifxSerial > 0, $ifxSerial);
         ifx_add_check($checks, 'ifx SET', str_contains($ifxRow['t_set_txt'] ?? '', 'SET{1'), $ifxRow['t_set_txt'] ?? '');
         ifx_add_check($checks, 'ifx MULTISET', str_contains($ifxRow['t_multiset_txt'] ?? '', 'MULTISET'), $ifxRow['t_multiset_txt'] ?? '');
         ifx_add_check($checks, 'ifx LIST', str_contains($ifxRow['t_list_txt'] ?? '', 'LIST{3'), $ifxRow['t_list_txt'] ?? '');
@@ -336,3 +336,4 @@ function ifx_run_all_types(PDO $pdo, $ifx, string $table = 'php_ifx_all_types'):
 
     return ['checks' => $checks, 'table' => $table];
 }
+

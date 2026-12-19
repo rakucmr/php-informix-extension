@@ -10,9 +10,8 @@ Nu se folosește Remi. Comenzile de instalare sunt în `install/`, testele în
 `tests/`, pagina de browser în `web/`, iar configurația Windows pentru IDS în
 `windows/`.
 
-Încărcarea modulelor pe PHP 8.6 este **PASS**. Testul complet al tabelei are
-nevoie de credențiale actualizate pentru baza de date; vezi
-[`docs/PHP-8.6.md`](docs/PHP-8.6.md).
+PHP 8.6 este **PASS** pe Windows și Linux, inclusiv testul complet all-types:
+**63 verificări, 0 eșecuri**. Vezi [`docs/PHP-8.6.md`](docs/PHP-8.6.md).
 
 ---
 
@@ -46,7 +45,9 @@ ifx-lab-tests/
    ├─ WINDOWS-TEST.md
    ├─ WINDOWS-TEST-OUTPUT.txt
    ├─ WINDOWS-PHP86-LOAD.txt
-   └─ LINUX-PHP86-LOAD.txt
+   ├─ WINDOWS-PHP86-ALL-TYPES.txt
+   ├─ LINUX-PHP86-LOAD.txt
+   └─ LINUX-PHP86-ALL-TYPES.txt
 ```
 
 > `web/ifx-all-types-lib.php` trebuie să fie lângă `index.php` pe VM. Scriptul
@@ -266,22 +267,21 @@ php -n `
 
 ## PHP 8.6
 
-PHP 8.6 a fost verificat pe Windows și Linux:
+PHP 8.6 a fost verificat complet pe Windows și Linux:
 
 - Windows **8.6.0 NTS**, DLL-uri `php_pdo_informix_86.dll` și `ifx_86.dll`:
-  **încărcare PASS**, 39 funcții `ifx`;
+  **PASS**, 39 funcții `ifx`, test all-types **63/63**;
 - Linux **8.6.1** construit în `/opt/php86`, extensii compilate cu
-  `phpize`/`php-config`: **încărcare PASS**, 39 funcții `ifx`.
+  `phpize`/`php-config`: **PASS**, 39 funcții `ifx`, test all-types **63/63**.
 
 Detalii și comenzi:
 
 [`docs/PHP-8.6.md`](docs/PHP-8.6.md)
 
-Testul complet al tabelei are nevoie de credențiale actualizate pentru baza de
-date; la ultima rulare serverul a răspuns cu `-951` pentru userul folosit
-anterior. Am verificat și perechea `informix` / `informix`, atât prin PDO, cât
-și prin `ifx` direct: aceeași eroare. Nu este o problemă de PHP 8.6 și nu există
-credențiale salvate în teste.
+Output-uri:
+
+- [`WINDOWS-PHP86-ALL-TYPES.txt`](docs/WINDOWS-PHP86-ALL-TYPES.txt)
+- [`LINUX-PHP86-ALL-TYPES.txt`](docs/LINUX-PHP86-ALL-TYPES.txt)
 
 ---
 
